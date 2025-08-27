@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Banks & Big Tech Tracker</title>
+  <link rel="preconnect" href="https://s3.tradingview.com">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #60a5fa;
+      --card: #0b1220;
+      --border: #1f2937;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    .container { max-width: 1400px; margin: 0 auto; padding: 16px; }
+    h1 { font-size: 26px; margin: 0 0 10px; font-weight: 700; }
+    p.lead { color: var(--muted); margin: 6px 0 18px; }
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    @media (min-width: 1024px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .card {
+      background: linear-gradient(180deg, #0d1324 0%, #0a0f1c 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.03);
+    }
+    .card h2 { font-size: 16px; margin: 0 0 8px; color: #cbd5e1; font-weight: 600; letter-spacing: .3px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      background: #111827; border: 1px solid var(--border); color: var(--text);
+      padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 13px;
+      transition: transform .05s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { background: #0f172a; border-color: #334155; }
+    .btn.active { background: #0b1220; border-color: #3b82f6; color: #cfe6ff; }
+    .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .links a { color: #93c5fd; text-decoration: none; margin-right: 10px; }
+    .links a:hover { text-decoration: underline; }
+    .footer { margin-top: 18px; font-size: 12px; color: var(--muted); }
+    iframe, .tv-widget-container { border-radius: 10px; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Banks & Big Tech — Live Tracker</h1>
+    <p class="lead">A compact dashboard to visualize Canadian banks and big‑tech names with charts, watchlists, technical analysis signals, and a real‑time events calendar. Click any symbol below to update the Technical Analysis panel.</p>
+
+    <!-- Ticker Tape -->
+    <div class="card">
+      <h2>Live Ticker Tape</h2>
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+        {
+          "symbols": [
+            {"proName": "TSX:RY", "title": "RBC"},
+            {"proName": "TSX:TD", "title": "TD"},
+            {"proName": "TSX:BMO", "title": "BMO"},
+            {"proName": "TSX:BNS", "title": "Scotiabank"},
+            {"proName": "TSX:CM", "title": "CIBC"},
+            {"proName": "TSX:NA", "title": "National Bank"},
+            {"proName": "NASDAQ:AAPL", "title": "Apple"},
+            {"proName": "NASDAQ:MSFT", "title": "Microsoft"},
+            {"proName": "NASDAQ:AMZN", "title": "Amazon"},
+            {"proName": "NASDAQ:GOOGL", "title": "Alphabet"},
+            {"proName": "NASDAQ:META", "title": "Meta"},
+            {"proName": "NASDAQ:NVDA", "title": "NVIDIA"},
+            {"proName": "NASDAQ:TSLA", "title": "Tesla"},
+            {"proName": "TSX:SHOP", "title": "Shopify"},
+            {"proName": "TSX:CSU", "title": "Constellation Sftwr"}
+          ],
+          "showSymbolLogo": true,
+          "isTransparent": false,
+          "displayMode": "adaptive",
+          "colorTheme": "dark",
+          "locale": "en"
+        }
+        </script>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <!-- Market Overview -->
+      <div class="card">
+        <h2>Watchlist Overview</h2>
+        <div class="tradingview-widget-container">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+          {
+            "colorTheme": "dark",
+            "dateRange": "12M",
+            "showChart": true,
+            "locale": "en",
+            "width": "100%",
+            "height": "560",
+            "largeChartUrl": "",
+            "isTransparent": false,
+            "showSymbolLogo": true,
+            "plotLineColorGrowing": "rgba(67, 171, 92, 1)",
+            "plotLineColorFalling": "rgba(255, 84, 84, 1)",
+            "tabs": [
+              {
+                "title": "Canadian Banks",
+                "symbols": [
+                  {"s": "TSX:RY", "d": "RBC"},
+                  {"s": "TSX:TD", "d": "TD"},
+                  {"s": "TSX:BMO", "d": "BMO"},
+                  {"s": "TSX:BNS", "d": "Scotiabank"},
+                  {"s": "TSX:CM", "d": "CIBC"},
+                  {"s": "TSX:NA", "d": "National Bank"}
+                ]
+              },
+              {
+                "title": "US Big Tech",
+                "symbols": [
+                  {"s": "NASDAQ:AAPL", "d": "Apple"},
+                  {"s": "NASDAQ:MSFT", "d": "Microsoft"},
+                  {"s": "NASDAQ:AMZN", "d": "Amazon"},
+                  {"s": "NASDAQ:GOOGL", "d": "Alphabet"},
+                  {"s": "NASDAQ:META", "d": "Meta"},
+                  {"s": "NASDAQ:NVDA", "d": "NVIDIA"},
+                  {"s": "NASDAQ:TSLA", "d": "Tesla"}
+                ]
+              },
+              {
+                "title": "Canadian Tech",
+                "symbols": [
+                  {"s": "TSX:SHOP", "d": "Shopify"},
+                  {"s": "TSX:CSU", "d": "Constellation Software"}
+                ]
+              }
+            ]
+          }
+          </script>
+        </div>
+        <div class="note">Tip: switch tabs to focus each group. Click a row to open a full interactive chart in a new tab.</div>
+      </div>
+
+      <!-- Multi-Symbol Charts -->
+      <div class="card">
+        <h2>Multi‑Symbol Charts (quick compare)</h2>
+        <div class="tradingview-widget-container">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>
+          {
+            "symbols": [
+              ["TSX:RY","RBC"],
+              ["TSX:TD","TD"],
+              ["TSX:BMO","BMO"],
+              ["TSX:BNS","Scotiabank"],
+              ["TSX:CM","CIBC"],
+              ["TSX:NA","National Bank"],
+              ["NASDAQ:AAPL","Apple"],
+              ["NASDAQ:MSFT","Microsoft"],
+              ["NASDAQ:AMZN","Amazon"],
+              ["NASDAQ:GOOGL","Alphabet"],
+              ["NASDAQ:META","Meta"],
+              ["NASDAQ:NVDA","NVIDIA"],
+              ["NASDAQ:TSLA","Tesla"],
+              ["TSX:SHOP","Shopify"],
+              ["TSX:CSU","Constellation Software"]
+            ],
+            "chartType": "area",
+            "width": "100%",
+            "height": "560",
+            "lineWidth": 2,
+            "colorTheme": "dark",
+            "locale": "en",
+            "isTransparent": false,
+            "autosize": true,
+            "showVolume": false,
+            "scalePosition": "right",
+            "scaleMode": "Normal"
+          }
+          </script>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Technical Analysis Panel -->
+    <div class="card">
+      <h2>Technical Analysis (click a symbol)</h2>
+      <div class="row" id="symbol-buttons"></div>
+      <div id="ta-container" style="margin-top:10px;">
+        <!-- widget will be injected here -->
+      </div>
+      <div class="note">This panel shows TradingView’s composite technical summary (Moving Averages + Oscillators). Use it to confirm trend direction after a dip signal.</div>
+    </div>
+
+    <!-- Events / Calendar (macro) -->
+    <div class="card">
+      <h2>Events Calendar (macro)</h2>
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
+        {
+          "colorTheme": "dark",
+          "isTransparent": false,
+          "width": "100%",
+          "height": "450",
+          "locale": "en"
+        }
+        </script>
+      </div>
+      <div class="note">For company‑specific catalysts (earnings, dividends, guidance), check each symbol’s detailed chart page via the watchlist above; TradingView charts show upcoming earnings markers when available.</div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="card">
+      <h2>Quick Links (IR / News)</h2>
+      <div class="links">
+        <a href="https://www.rbc.com/investor-relations/" target="_blank" rel="noopener">RBC IR</a>
+        <a href="https://www.td.com/ca/en/about-td/investor-relations" target="_blank" rel="noopener">TD IR</a>
+        <a href="https://www.bmo.com/main/about-bmo/investor-relations/" target="_blank" rel="noopener">BMO IR</a>
+        <a href="https://www.scotiabank.com/ca/en/about/investors.html" target="_blank" rel="noopener">Scotiabank IR</a>
+        <a href="https://www.cibc.com/en/about-cibc/investor-relations.html" target="_blank" rel="noopener">CIBC IR</a>
+        <a href="https://www.nbc.ca/en/about-us/investors.html" target="_blank" rel="noopener">National Bank IR</a>
+        <a href="https://investor.apple.com/" target="_blank" rel="noopener">Apple IR</a>
+        <a href="https://www.microsoft.com/en-us/Investor" target="_blank" rel="noopener">Microsoft IR</a>
+        <a href="https://ir.aboutamazon.com/" target="_blank" rel="noopener">Amazon IR</a>
+        <a href="https://abc.xyz/investor/" target="_blank" rel="noopener">Alphabet IR</a>
+        <a href="https://investor.fb.com/" target="_blank" rel="noopener">Meta IR</a>
+        <a href="https://investor.nvidia.com/" target="_blank" rel="noopener">NVIDIA IR</a>
+        <a href="https://ir.tesla.com/" target="_blank" rel="noopener">Tesla IR</a>
+        <a href="https://investors.shopify.com/" target="_blank" rel="noopener">Shopify IR</a>
+        <a href="https://www.csisoftware.com/investors/" target="_blank" rel="noopener">Constellation Software IR</a>
+      </div>
+      <div class="note">Use these links for earnings dates, slides, and press releases that can move prices.</div>
+    </div>
+
+    <div class="footer">
+      Built with TradingView widgets. Data is provided by TradingView and subject to their terms. This page does not store or transmit your data.
+    </div>
+  </div>
+
+  <script>
+    // Symbols to control the Technical Analysis widget
+    const symbols = [
+      { code: "TSX:RY", label: "RBC" },
+      { code: "TSX:TD", label: "TD" },
+      { code: "TSX:BMO", label: "BMO" },
+      { code: "TSX:BNS", label: "BNS" },
+      { code: "TSX:CM", label: "CIBC" },
+      { code: "TSX:NA", label: "NA" },
+      { code: "NASDAQ:AAPL", label: "AAPL" },
+      { code: "NASDAQ:MSFT", label: "MSFT" },
+      { code: "NASDAQ:AMZN", label: "AMZN" },
+      { code: "NASDAQ:GOOGL", label: "GOOGL" },
+      { code: "NASDAQ:META", label: "META" },
+      { code: "NASDAQ:NVDA", label: "NVDA" },
+      { code: "NASDAQ:TSLA", label: "TSLA" },
+      { code: "TSX:SHOP", label: "SHOP" },
+      { code: "TSX:CSU", label: "CSU" }
+    ];
+
+    const btnRow = document.getElementById('symbol-buttons');
+    let active = null;
+
+    function injectTA(symbol) {
+      const container = document.getElementById('ta-container');
+      container.innerHTML = "";
+      const wrap = document.createElement('div');
+      wrap.className = "tradingview-widget-container";
+      const widget = document.createElement('div');
+      widget.className = "tradingview-widget-container__widget";
+      wrap.appendChild(widget);
+      const script = document.createElement('script');
+      script.type = "text/javascript";
+      script.async = true;
+      script.src = "https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js";
+      script.text = JSON.stringify({
+        "interval": "1D",
+        "width": "100%",
+        "height": 460,
+        "isTransparent": false,
+        "symbol": symbol,
+        "showIntervalTabs": true,
+        "locale": "en",
+        "colorTheme": "dark"
+      });
+      wrap.appendChild(script);
+      container.appendChild(wrap);
+    }
+
+    function renderButtons() {
+      symbols.forEach((s, idx) => {
+        const b = document.createElement('button');
+        b.className = "btn" + (idx === 0 ? " active" : "");
+        b.textContent = s.label;
+        b.onclick = () => {
+          if (active) active.classList.remove('active');
+          b.classList.add('active');
+          active = b;
+          injectTA(s.code);
+        };
+        if (idx === 0) { active = b; }
+        btnRow.appendChild(b);
+      });
+    }
+
+    renderButtons();
+    injectTA(symbols[0].code);
+  </script>
+</body>
+</html>
